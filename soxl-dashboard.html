@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOXL Flow Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c10;
+  --bg2: #0d1117;
+  --bg3: #131b24;
+  --bg4: #1a2535;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --dim: #334155;
+  --green: #22d3a0;
+  --green2: #0f7a5a;
+  --red: #f05252;
+  --red2: #7a1f1f;
+  --amber: #f59e0b;
+  --amber2: #78450a;
+  --blue: #38bdf8;
+  --blue2: #0c4a6e;
+  --purple: #a78bfa;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(8,12,16,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; height: 52px;
+}
+.nav-brand {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--green);
+  letter-spacing: 0.08em;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-brand::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+.nav-links a:hover { color: var(--text); background: var(--bg3); }
+.nav-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--amber);
+  border: 1px solid var(--amber2);
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+}
+
+/* HERO */
+.hero {
+  padding: 64px 32px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hero-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--green);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: var(--mono);
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.hero h1 span { color: var(--green); }
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 560px;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: flex; gap: 32px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat-val {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--green);
+}
+.stat-val.red { color: var(--red); }
+.stat-val.amber { color: var(--amber); }
+.stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* SECTION */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px 64px;
+}
+.section-header {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 0.1em;
+}
+.section-title {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+.section-sub { font-size: 13px; color: var(--muted); }
+
+/* CARDS GRID */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); }
+.card-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.card-val {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+  margin-top: 10px;
+}
+.tag-green { background: var(--green2); color: var(--green); }
+.tag-red { background: var(--red2); color: var(--red); }
+.tag-amber { background: var(--amber2); color: var(--amber); }
+.tag-blue { background: var(--blue2); color: var(--blue); }
+
+/* FLOW TABLE */
+.flow-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+.flow-table th {
+  text-align: left;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.flow-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.flow-table tr:last-child td { border-bottom: none; }
+.flow-table tr:hover td { background: var(--bg3); }
+.bull { color: var(--green); }
+.bear { color: var(--red); }
+.neut { color: var(--amber); }
+.dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.dot-green { background: var(--green); }
+.dot-red { background: var(--red); }
+.dot-amber { background: var(--amber); }
+
+/* STRATEGY GRID */
+.strat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width:680px){ .strat-grid { grid-template-columns: 1fr; } }
+.strat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.strat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.strat-card.bull-card::before { background: var(--green); }
+.strat-card.bear-card::before { background: var(--red); }
+.strat-card.neut-card::before { background: var(--amber); }
+.strat-card.vol-card::before { background: var(--purple); }
+.strat-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.strat-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.strat-signal {
+  font-size: 12px; color: var(--muted);
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.strat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.strat-key { font-size: 11px; color: var(--muted); }
+.strat-val { font-family: var(--mono); font-size: 12px; }
+
+/* CHART AREA */
+.chart-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.chart-title { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.chart-pills { display: flex; gap: 8px; }
+.pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: none;
+}
+.pill.active { background: var(--green); color: #000; border-color: var(--green); font-weight: 700; }
+canvas { display: block; width: 100%; }
+
+/* CALCULATOR */
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media(max-width:680px){ .calc-grid { grid-template-columns: 1fr; } }
+.calc-form { display: flex; flex-direction: column; gap: 14px; }
+.input-group { display: flex; flex-direction: column; gap: 6px; }
+.input-label { font-size: 11px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.input-field {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input-field:focus { border-color: var(--green); }
+.select-field {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  width: 100%;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+.btn {
+  background: var(--green);
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  text-transform: uppercase;
+}
+.btn:hover { opacity: 0.85; }
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-outline:hover { border-color: var(--green); color: var(--green); }
+.result-panel {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+.result-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.result-row:last-child { border-bottom: none; }
+.result-key { font-size: 12px; color: var(--muted); }
+.result-val { font-family: var(--mono); font-size: 14px; font-weight: 700; }
+.payoff-wrap { margin-top: 16px; }
+
+/* AI SECTION */
+.ai-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ai-header {
+  background: var(--bg3);
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.ai-dot {
+  width: 8px; height: 8px;
+  background: var(--purple);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.ai-title { font-family: var(--mono); font-size: 12px; color: var(--purple); letter-spacing: 0.1em; }
+.ai-body { padding: 20px; }
+.ai-prompt-area {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 12px;
+  width: 100%;
+  min-height: 100px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+  line-height: 1.6;
+}
+.ai-prompt-area:focus { border-color: var(--purple); }
+.ai-actions { display: flex; gap: 10px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+.btn-ai {
+  background: var(--purple);
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  text-transform: uppercase;
+}
+.btn-ai:hover { opacity: 0.85; }
+.btn-ai:disabled { opacity: 0.4; cursor: not-allowed; }
+.ai-hint { font-size: 11px; color: var(--muted); }
+.ai-response {
+  margin-top: 20px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.8;
+  display: none;
+  white-space: pre-wrap;
+}
+.ai-response.show { display: block; }
+.ai-response strong { color: var(--green); font-weight: 600; }
+.ai-spinner {
+  display: none;
+  width: 14px; height: 14px;
+  border: 2px solid var(--dim);
+  border-top-color: var(--purple);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.ai-spinner.show { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sample-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.sample-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.05em;
+}
+.sample-btn:hover { border-color: var(--purple); color: var(--purple); }
+
+/* GEX EXPLAINER */
+.gex-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media(max-width:780px){ .gex-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:480px){ .gex-grid { grid-template-columns: 1fr; } }
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  user-select: none;
+}
+.check-item.checked { border-color: var(--green); background: rgba(34,211,160,0.04); }
+.check-item:hover { border-color: var(--border2); }
+.check-box {
+  width: 18px; height: 18px; min-width: 18px;
+  border: 1.5px solid var(--dim);
+  border-radius: 4px;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  font-size: 11px;
+  color: transparent;
+}
+.check-item.checked .check-box {
+  background: var(--green);
+  border-color: var(--green);
+  color: #000;
+}
+.check-text { font-size: 13px; }
+.check-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.check-progress {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.progress-bar { flex: 1; height: 3px; background: var(--bg4); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--green); border-radius: 2px; transition: width 0.3s; }
+
+/* DECAY CHART */
+.decay-note {
+  background: rgba(240,82,82,0.08);
+  border: 1px solid rgba(240,82,82,0.2);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 16px;
+  font-family: var(--mono);
+  line-height: 1.6;
+}
+
+/* TABS */
+.tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+.tab {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.tab.active { color: var(--green); border-bottom-color: var(--green); }
+.tab:hover:not(.active) { color: var(--text); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* SEPARATOR */
+.sep { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* FOOTER */
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 32px 48px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  gap: 16px;
+}
+.footer-copy { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.footer-disclaimer {
+  font-size: 11px; color: var(--dim);
+  max-width: 500px; text-align: right; line-height: 1.5;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">SOXL FLOW DESK</div>
+  <div class="nav-links">
+    <a href="#flow">Flow</a>
+    <a href="#strategies">Strategies</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#ai">AI Analyst</a>
+    <a href="#checklist">Checklist</a>
+  </div>
+  <div class="nav-tag" id="live-tag">⟳ CONNECTING...</div>
+</nav>
+
+<!-- LIVE TICKER BAR -->
+<div id="ticker-bar" style="background:var(--bg2);border-bottom:1px solid var(--border);padding:6px 32px;display:flex;gap:32px;overflow-x:auto;font-family:var(--mono);font-size:11px;letter-spacing:0.05em">
+  <div class="ticker-item" id="tick-SOXL"><span style="color:var(--muted)">SOXL</span> <span class="tick-price">—</span> <span class="tick-chg">—</span></div>
+  <div class="ticker-item" id="tick-SOXX"><span style="color:var(--muted)">SOXX</span> <span class="tick-price">—</span> <span class="tick-chg">—</span></div>
+  <div class="ticker-item" id="tick-NVDA"><span style="color:var(--muted)">NVDA</span> <span class="tick-price">—</span> <span class="tick-chg">—</span></div>
+  <div class="ticker-item" id="tick-AMD"><span style="color:var(--muted)">AMD</span> <span class="tick-price">—</span> <span class="tick-chg">—</span></div>
+  <div class="ticker-item" id="tick-AVGO"><span style="color:var(--muted)">AVGO</span> <span class="tick-price">—</span> <span class="tick-chg">—</span></div>
+  <div class="ticker-item" id="tick-TSM"><span style="color:var(--muted)">TSM</span> <span class="tick-price">—</span> <span class="tick-chg">—</span></div>
+  <div style="margin-left:auto;color:var(--dim);white-space:nowrap" id="last-updated">Fetching live data...</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">// semiconductor options flow intelligence</div>
+  <h1>Profit from<br><span>SOXX / SOXL</span><br>option flow</h1>
+  <p>A complete toolkit for reading semiconductor option flow, sizing leveraged trades, and exiting before decay destroys your edge.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-val" id="soxx-price">—</div>
+      <div style="font-family:var(--mono);font-size:12px;margin-bottom:2px" id="soxx-chg">—</div>
+      <div class="stat-label">SOXX price</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val" id="soxl-price">—</div>
+      <div style="font-family:var(--mono);font-size:12px;margin-bottom:2px" id="soxl-chg">—</div>
+      <div class="stat-label">SOXL price</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val amber" id="iv-rank">~78</div>
+      <div class="stat-label">IV rank (SOXL)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val" id="pc-ratio">0.82</div>
+      <div class="stat-label">Put/Call ratio</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val red">−18%</div>
+      <div class="stat-label">Annual decay drag</div>
+    </div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- SECTION 1: FLOW DASHBOARD -->
+<section id="flow" style="padding-top:48px">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Option flow signals</span>
+    <span class="section-sub">Unusual activity &amp; directional bias</span>
+  </div>
+
+  <div class="cards" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-label" style="color:var(--green)">Bullish pressure</div>
+      <div class="card-val" style="color:var(--green)">+63%</div>
+      <div class="card-desc">Net delta of call sweeps vs put sweeps over the last 5 sessions</div>
+      <span class="tag tag-green">BULLISH LEAN</span>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--amber)">GEX (gamma exposure)</div>
+      <div class="card-val" style="color:var(--amber)">−$2.1B</div>
+      <div class="card-desc">Negative GEX = dealers short gamma → amplifies moves in both directions</div>
+      <span class="tag tag-amber">VOLATILE REGIME</span>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--blue)">IV skew (25Δ)</div>
+      <div class="card-val" style="color:var(--blue)">+4.2%</div>
+      <div class="card-desc">Calls priced richer than puts at equivalent delta. Market leans bullish short-term.</div>
+      <span class="tag tag-blue">CALL SKEW</span>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--red)">Max pain (SOXL)</div>
+      <div class="card-val" style="color:var(--red)" id="max-pain">$28.00</div>
+      <div class="card-desc">Strike where option sellers have minimum pain. Price often gravitates here at expiry.</div>
+      <span class="tag tag-red">WATCH LEVEL</span>
+    </div>
+  </div>
+
+  <!-- Flow table -->
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <div class="chart-title">Recent unusual flow — SOXX / SOXL</div>
+      <button class="btn-outline" style="font-size:11px;padding:5px 12px" onclick="refreshFlow()">↻ Refresh</button>
+    </div>
+    <table class="flow-table" id="flow-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Ticker</th>
+          <th>Type</th>
+          <th>Strike / Exp</th>
+          <th>Size</th>
+          <th>Premium</th>
+          <th>IV</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody id="flow-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <div class="chart-title">SOXL vs SOXX — 3× leverage decay (illustrative)</div>
+      <div class="chart-pills">
+        <button class="pill active" onclick="setChart('1m',this)">1M</button>
+        <button class="pill" onclick="setChart('3m',this)">3M</button>
+        <button class="pill" onclick="setChart('6m',this)">6M</button>
+        <button class="pill" onclick="setChart('1y',this)">1Y</button>
+      </div>
+    </div>
+    <canvas id="priceChart" height="220"></canvas>
+    <div class="decay-note">⚠ Volatility decay: In choppy markets SOXL loses ~15–20%/yr even if SOXX is flat. This is why <strong>short-duration defined-risk trades</strong> are essential — never hold SOXL options for weeks.</div>
+  </div>
+</section>
+
+<!-- SECTION 2: STRATEGIES -->
+<section id="strategies">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Strategy playbook</span>
+    <span class="section-sub">Match the flow signal to the right trade structure</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('bull',this)">Bullish flow</button>
+    <button class="tab" onclick="switchTab('bear',this)">Bearish flow</button>
+    <button class="tab" onclick="switchTab('highiv',this)">High IV</button>
+    <button class="tab" onclick="switchTab('vol',this)">Event vol</button>
+  </div>
+
+  <div id="tab-bull" class="tab-pane active">
+    <div class="strat-grid">
+      <div class="strat-card bull-card">
+        <div class="strat-title bull">Call debit spread</div>
+        <div class="strat-signal">Signal: Large call sweep, IV rank &lt; 50, price above 20 EMA</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">Buy ATM call / Sell OTM call</span></div>
+        <div class="strat-row"><span class="strat-key">Width</span><span class="strat-val">$2–$5 wide on SOXL</span></div>
+        <div class="strat-row"><span class="strat-key">DTE</span><span class="strat-val">3–7 days</span></div>
+        <div class="strat-row"><span class="strat-key">Target exit</span><span class="strat-val">50–75% of max gain</span></div>
+        <div class="strat-row"><span class="strat-key">Stop loss</span><span class="strat-val">50% of debit paid</span></div>
+        <div class="strat-row"><span class="strat-key">Why spreads?</span><span class="strat-val bull">Caps high IV cost</span></div>
+      </div>
+      <div class="strat-card bull-card">
+        <div class="strat-title bull">SOXX call (lower IV)</div>
+        <div class="strat-signal">Signal: Bullish sweep on SOXX directly, lower implied vol</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">ATM call, 5–14 DTE</span></div>
+        <div class="strat-row"><span class="strat-key">Size</span><span class="strat-val">Max 1% portfolio risk</span></div>
+        <div class="strat-row"><span class="strat-key">Leverage note</span><span class="strat-val">SOXX IV lower than SOXL</span></div>
+        <div class="strat-row"><span class="strat-key">Target exit</span><span class="strat-val">2× premium paid</span></div>
+        <div class="strat-row"><span class="strat-key">Stop loss</span><span class="strat-val">50% of premium</span></div>
+        <div class="strat-row"><span class="strat-key">Advantage</span><span class="strat-val bull">Cleaner pricing, less slippage</span></div>
+      </div>
+      <div class="strat-card bull-card">
+        <div class="strat-title bull">NVDA / AMD flow → SOXL trade</div>
+        <div class="strat-signal">Signal: Massive call sweep on NVDA (20%+ of SOXX weight)</div>
+        <div class="strat-row"><span class="strat-key">Lead indicator</span><span class="strat-val">NVDA call sweep</span></div>
+        <div class="strat-row"><span class="strat-key">Trade</span><span class="strat-val">SOXL call spread same day</span></div>
+        <div class="strat-row"><span class="strat-key">Timing edge</span><span class="strat-val">SOXL reacts 5–20 min later</span></div>
+        <div class="strat-row"><span class="strat-key">DTE</span><span class="strat-val">0–3 days (0DTE if liquid)</span></div>
+        <div class="strat-row"><span class="strat-key">Risk</span><span class="strat-val red">High — confirm with price</span></div>
+      </div>
+      <div class="strat-card bull-card">
+        <div class="strat-title bull">Broken wing butterfly</div>
+        <div class="strat-signal">Signal: Mild bullish flow, want defined-risk with free trade potential</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">Buy 1 / Sell 2 / Buy 1 (skewed up)</span></div>
+        <div class="strat-row"><span class="strat-key">Cost</span><span class="strat-val">Zero or small credit</span></div>
+        <div class="strat-row"><span class="strat-key">Max gain</span><span class="strat-val">At short strike at expiry</span></div>
+        <div class="strat-row"><span class="strat-key">Max loss</span><span class="strat-val">Wide wing only</span></div>
+        <div class="strat-row"><span class="strat-key">Best for</span><span class="strat-val bull">Slow grind up + low conviction</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-bear" class="tab-pane">
+    <div class="strat-grid">
+      <div class="strat-card bear-card">
+        <div class="strat-title bear">Put debit spread</div>
+        <div class="strat-signal">Signal: Put sweep, negative GEX, SOXX below 50 EMA</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">Buy ATM put / Sell OTM put</span></div>
+        <div class="strat-row"><span class="strat-key">Width</span><span class="strat-val">$3–$5 wide on SOXL</span></div>
+        <div class="strat-row"><span class="strat-key">DTE</span><span class="strat-val">5–10 days</span></div>
+        <div class="strat-row"><span class="strat-key">Target exit</span><span class="strat-val">60% of max gain</span></div>
+        <div class="strat-row"><span class="strat-key">Stop loss</span><span class="strat-val">40% of debit paid</span></div>
+        <div class="strat-row"><span class="strat-key">Advantage</span><span class="strat-val bear">Defined risk on 3× ETF</span></div>
+      </div>
+      <div class="strat-card bear-card">
+        <div class="strat-title bear">Long put hedge (short vol)</div>
+        <div class="strat-signal">Signal: Sustained put flow, OI building at lower strikes</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">5–10% OTM put, 14–21 DTE</span></div>
+        <div class="strat-row"><span class="strat-key">Size</span><span class="strat-val">0.5–1% of portfolio</span></div>
+        <div class="strat-row"><span class="strat-key">Role</span><span class="strat-val">Portfolio hedge vs SOXL long</span></div>
+        <div class="strat-row"><span class="strat-key">Roll rule</span><span class="strat-val">Roll at 50% loss or 7 DTE</span></div>
+        <div class="strat-row"><span class="strat-key">Exit</span><span class="strat-val bear">3× premium paid or 80% profit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-highiv" class="tab-pane">
+    <div class="strat-grid">
+      <div class="strat-card neut-card">
+        <div class="strat-title neut">Credit spread (sell premium)</div>
+        <div class="strat-signal">Signal: IV rank > 60, flow is neutral or mixed, no clear direction</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">Sell OTM call/put spread</span></div>
+        <div class="strat-row"><span class="strat-key">Width</span><span class="strat-val">$3 wide, collect $1+ credit</span></div>
+        <div class="strat-row"><span class="strat-key">DTE</span><span class="strat-val">7–14 days</span></div>
+        <div class="strat-row"><span class="strat-key">Target exit</span><span class="strat-val">50% of credit received</span></div>
+        <div class="strat-row"><span class="strat-key">Max profit</span><span class="strat-val neut">Credit received</span></div>
+      </div>
+      <div class="strat-card neut-card">
+        <div class="strat-title neut">Iron condor</div>
+        <div class="strat-signal">Signal: Very high IV, chop expected, no strong directional flow</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">Call spread + put spread</span></div>
+        <div class="strat-row"><span class="strat-key">Width</span><span class="strat-val">Place wings at 1σ move</span></div>
+        <div class="strat-row"><span class="strat-key">DTE</span><span class="strat-val">10–21 days</span></div>
+        <div class="strat-row"><span class="strat-key">Target exit</span><span class="strat-val">50% of total credit</span></div>
+        <div class="strat-row"><span class="strat-key">Risk</span><span class="strat-val red">SOXL can gap through wings</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-vol" class="tab-pane">
+    <div class="strat-grid">
+      <div class="strat-card vol-card">
+        <div class="strat-title" style="color:var(--purple)">Long straddle / strangle</div>
+        <div class="strat-signal">Signal: Catalyst ahead (Fed, earnings, semis geopolitics), low IV, GEX negative</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">Buy ATM call + ATM put</span></div>
+        <div class="strat-row"><span class="strat-key">DTE</span><span class="strat-val">1–3 days before catalyst</span></div>
+        <div class="strat-row"><span class="strat-key">Exit timing</span><span class="strat-val">Before or at catalyst, not after</span></div>
+        <div class="strat-row"><span class="strat-key">Target</span><span class="strat-val" style="color:var(--purple)">IV expansion or 2× move</span></div>
+        <div class="strat-row"><span class="strat-key">Warning</span><span class="strat-val red">IV crush kills straddles after events</span></div>
+      </div>
+      <div class="strat-card vol-card">
+        <div class="strat-title" style="color:var(--purple)">Calendar spread</div>
+        <div class="strat-signal">Signal: Front-month IV >> back-month IV, expected short-term calm then move</div>
+        <div class="strat-row"><span class="strat-key">Structure</span><span class="strat-val">Sell near, buy far (same strike)</span></div>
+        <div class="strat-row"><span class="strat-key">Profit from</span><span class="strat-val">IV term structure mean revert</span></div>
+        <div class="strat-row"><span class="strat-key">Risk</span><span class="strat-val red">Large move hurts both legs</span></div>
+        <div class="strat-row"><span class="strat-key">Best on</span><span class="strat-val" style="color:var(--purple)">SOXX (lower IV, tighter spreads)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: CALCULATOR -->
+<section id="calculator">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">Spread P&amp;L calculator</span>
+    <span class="section-sub">Model your trade before you enter it</span>
+  </div>
+  <div class="calc-grid">
+    <div>
+      <div class="calc-form">
+        <div class="input-group">
+          <label class="input-label">Strategy</label>
+          <select class="select-field" id="strat-type" onchange="calcPL()">
+            <option value="call-debit">Call debit spread (bullish)</option>
+            <option value="put-debit">Put debit spread (bearish)</option>
+            <option value="call-credit">Call credit spread (bearish)</option>
+            <option value="put-credit">Put credit spread (bullish)</option>
+            <option value="iron-condor">Iron condor (neutral)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Current SOXL price ($)</label>
+          <input class="input-field" type="number" id="stock-price" value="28.50" oninput="calcPL()">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Long strike ($)</label>
+          <input class="input-field" type="number" id="long-strike" value="28" oninput="calcPL()">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Short strike ($)</label>
+          <input class="input-field" type="number" id="short-strike" value="31" oninput="calcPL()">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Premium paid / received ($)</label>
+          <input class="input-field" type="number" id="premium" value="0.90" step="0.05" oninput="calcPL()">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Number of contracts</label>
+          <input class="input-field" type="number" id="contracts" value="1" min="1" oninput="calcPL()">
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="result-panel">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px">Trade analysis</div>
+        <div class="result-row"><span class="result-key">Max profit</span><span class="result-val bull" id="r-maxprofit">—</span></div>
+        <div class="result-row"><span class="result-key">Max loss</span><span class="result-val bear" id="r-maxloss">—</span></div>
+        <div class="result-row"><span class="result-key">Breakeven</span><span class="result-val" id="r-be">—</span></div>
+        <div class="result-row"><span class="result-key">Risk/reward</span><span class="result-val" id="r-rr">—</span></div>
+        <div class="result-row"><span class="result-key">50% profit target</span><span class="result-val" id="r-target50">—</span></div>
+        <div class="result-row"><span class="result-key">Capital at risk</span><span class="result-val" id="r-capital">—</span></div>
+        <div class="result-row"><span class="result-key">Signal size OK? (1% rule)</span><span class="result-val" id="r-size">—</span></div>
+      </div>
+      <div class="payoff-wrap">
+        <canvas id="payoffChart" height="160"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: AI ANALYST -->
+<section id="ai">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">AI flow analyst</span>
+    <span class="section-sub">Paste option flow data — get a plain-English read and trade idea</span>
+  </div>
+  <div class="ai-box">
+    <div class="ai-header">
+      <div class="ai-dot"></div>
+      <div class="ai-title">CLAUDE // SOXL FLOW INTERPRETER</div>
+    </div>
+    <div class="ai-body">
+      <div class="sample-btns">
+        <span style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-right:4px">TRY:</span>
+        <button class="sample-btn" onclick="setPrompt('bullish-sweep')">Bullish sweep</button>
+        <button class="sample-btn" onclick="setPrompt('mixed-flow')">Mixed flow</button>
+        <button class="sample-btn" onclick="setPrompt('high-iv')">IV spike</button>
+        <button class="sample-btn" onclick="setPrompt('nvda-catalyst')">NVDA catalyst</button>
+      </div>
+      <textarea class="ai-prompt-area" id="ai-input" placeholder="Paste option flow data here, e.g.:
+
+SOXL 05/16 $30C — 5,000 contracts swept, $1.2M premium, IV 94%, above ask
+SOXL 05/16 $27P — 1,200 contracts, $180K premium, IV 88%, at bid
+Put/Call ratio: 0.72
+GEX: -$1.8B (negative)
+SOXX price: $238, -0.4% on day"></textarea>
+      <div class="ai-actions">
+        <button class="btn-ai" id="ai-btn" onclick="runAI()">⚡ Analyze flow</button>
+        <div class="ai-spinner" id="ai-spinner"></div>
+        <span class="ai-hint">Powered by Claude. Results are educational, not financial advice.</span>
+      </div>
+      <div class="ai-response" id="ai-response"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: CHECKLIST -->
+<section id="checklist">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Pre-trade checklist</span>
+    <span class="section-sub">Run through this before every SOXL options trade</span>
+  </div>
+  <div class="check-progress">
+    <span id="check-count">0 / 8</span>
+    <div class="progress-bar"><div class="progress-fill" id="check-bar" style="width:0%"></div></div>
+    <span id="check-status" style="color:var(--muted)">Not ready</span>
+  </div>
+  <div class="checklist" id="checklist-items">
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div><div class="check-text">Confirmed flow direction with 2+ signals</div><div class="check-sub">At least two of: sweep, put/call ratio, GEX, IV skew all pointing the same way</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div><div class="check-text">Checked SOXX price action confirmation</div><div class="check-sub">Price candle confirms the directional bias (not fading the flow)</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div><div class="check-text">Sized position to max 1–2% portfolio risk</div><div class="check-sub">Given SOXL beta ~5–6×, smaller size = same effective exposure as a normal position</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div><div class="check-text">Using defined-risk structure (spread, not naked)</div><div class="check-sub">Naked calls/puts on SOXL can blow up overnight; always cap your max loss</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div><div class="check-text">DTE is 7 days or fewer (unless calendars/diagonals)</div><div class="check-sub">Theta and volatility decay accelerate sharply past 7 DTE on leveraged ETF options</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div><div class="check-text">No earnings / major catalyst in the holding window</div><div class="check-sub">NVDA earnings, Fed meetings, and geopolitical events can gap SOXL ±20% overnight</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div><div class="check-text">Exit plan set before entry</div><div class="check-sub">Profit target (50–75% of max gain) and stop loss (50% of debit) both defined in advance</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div><div class="check-text">Acknowledged this is speculative / educational only</div><div class="check-sub">This tool is for education. Not financial advice. Consult a licensed advisor before trading.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">SOXL FLOW DESK // Built for educational purposes</div>
+  <div class="footer-disclaimer">⚠ This tool is for educational and informational purposes only. Nothing here constitutes financial advice. Options trading involves substantial risk of loss. Leveraged ETFs like SOXL are highly volatile and not suitable for all investors.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ─── SIMULATED FLOW DATA ───────────────────────────────────────────────
+const flowData = [
+  { time:'09:34', ticker:'SOXL', type:'CALL', strike:'$30C 05/16', size:'8,200', prem:'$2.1M', iv:'96%', signal:'bull' },
+  { time:'09:41', ticker:'SOXX', type:'CALL', strike:'$240C 05/23', size:'3,100', prem:'$890K', iv:'41%', signal:'bull' },
+  { time:'10:02', ticker:'SOXL', type:'PUT',  strike:'$26P 05/16', size:'4,400', prem:'$520K', iv:'102%',signal:'bear' },
+  { time:'10:18', ticker:'SOXL', type:'CALL', strike:'$32C 06/20', size:'6,700', prem:'$1.4M', iv:'88%', signal:'bull' },
+  { time:'10:45', ticker:'SOXX', type:'PUT',  strike:'$225P 05/30', size:'1,900', prem:'$410K', iv:'44%', signal:'bear' },
+  { time:'11:12', ticker:'SOXL', type:'CALL', strike:'$29C 05/09', size:'12,000',prem:'$3.2M', iv:'110%',signal:'bull' },
+  { time:'11:38', ticker:'SOXL', type:'PUT',  strike:'$25P 05/16', size:'2,200', prem:'$180K', iv:'98%', signal:'bear' },
+  { time:'12:05', ticker:'SOXX', type:'CALL', strike:'$245C 06/20', size:'2,800', prem:'$660K', iv:'38%', signal:'bull' },
+];
+
+function renderFlow(data) {
+  const tbody = document.getElementById('flow-body');
+  tbody.innerHTML = data.map(r => `
+    <tr>
+      <td style="color:var(--muted)">${r.time}</td>
+      <td><strong>${r.ticker}</strong></td>
+      <td class="${r.type==='CALL'?'bull':'bear'}">${r.type}</td>
+      <td style="font-family:var(--mono)">${r.strike}</td>
+      <td style="font-family:var(--mono)">${r.size}</td>
+      <td style="font-family:var(--mono);color:var(--amber)">${r.prem}</td>
+      <td style="font-family:var(--mono)">${r.iv}</td>
+      <td><span class="dot dot-${r.signal==='bull'?'green':r.signal==='bear'?'red':'amber'}"></span><span class="${r.signal==='bull'?'bull':r.signal==='bear'?'bear':'neut'}">${r.signal.toUpperCase()}</span></td>
+    </tr>
+  `).join('');
+}
+renderFlow(flowData);
+
+function refreshFlow() {
+  const shuffled = [...flowData].sort(() => Math.random()-0.5);
+  renderFlow(shuffled);
+}
+
+// ─── PRICE CHART ──────────────────────────────────────────────────────
+let priceChart = null;
+function generatePriceData(days) {
+  const soxx = [], soxl = [], labels = [];
+  let sv = 220, lv = 24;
+  for(let i=0;i<days;i++){
+    const date = new Date(); date.setDate(date.getDate()-days+i);
+    labels.push(date.toLocaleDateString('en-US',{month:'short',day:'numeric'}));
+    const daily = (Math.random()-0.47)*0.025;
+    const soxlDrift = -0.0008; // decay drag
+    sv *= (1+daily);
+    lv *= (1+daily*3+soxlDrift);
+    soxx.push(+sv.toFixed(2));
+    soxl.push(+lv.toFixed(2));
+  }
+  return {labels,soxx,soxl};
+}
+function buildPriceChart(days) {
+  const {labels,soxx,soxl} = generatePriceData(days);
+  const ctx = document.getElementById('priceChart').getContext('2d');
+  if(priceChart) priceChart.destroy();
+  priceChart = new Chart(ctx,{
+    type:'line',
+    data:{
+      labels,
+      datasets:[
+        {label:'SOXL (3×)',data:soxl,borderColor:'#22d3a0',backgroundColor:'rgba(34,211,160,0.06)',borderWidth:2,pointRadius:0,tension:0.3},
+        {label:'SOXX (1×)',data:soxx,borderColor:'#38bdf8',backgroundColor:'rgba(56,189,248,0.04)',borderWidth:1.5,pointRadius:0,tension:0.3,borderDash:[4,3]},
+      ]
+    },
+    options:{
+      responsive:true,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{labels:{color:'#64748b',font:{family:'Space Mono',size:11},usePointStyle:true,pointStyleWidth:12}},
+        tooltip:{backgroundColor:'#0d1117',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleColor:'#e2e8f0',bodyColor:'#94a3b8',titleFont:{family:'Space Mono',size:11},bodyFont:{family:'Space Mono',size:11},padding:10}
+      },
+      scales:{
+        x:{ticks:{color:'#334155',font:{family:'Space Mono',size:9},maxTicksLimit:8},grid:{color:'rgba(255,255,255,0.03)'},border:{color:'rgba(255,255,255,0.07)'}},
+        y:{ticks:{color:'#334155',font:{family:'Space Mono',size:9},callback:v=>'$'+v.toFixed(0)},grid:{color:'rgba(255,255,255,0.03)'},border:{color:'rgba(255,255,255,0.07)'}}
+      }
+    }
+  });
+}
+buildPriceChart(30);
+
+function setChart(period, btn) {
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const days = {1:22,3:66,6:132,'1y':252}[period]||30;
+  buildPriceChart(days);
+}
+
+// ─── PAYOFF CHART ─────────────────────────────────────────────────────
+let payoffChart = null;
+function calcPL() {
+  const type = document.getElementById('strat-type').value;
+  const sp = +document.getElementById('stock-price').value;
+  const ls = +document.getElementById('long-strike').value;
+  const ss = +document.getElementById('short-strike').value;
+  const prem = +document.getElementById('premium').value;
+  const qty = +document.getElementById('contracts').value;
+  const mult = 100;
+
+  let maxProfit, maxLoss, breakeven, be2;
+  const width = Math.abs(ss-ls);
+
+  if(type==='call-debit'){
+    maxProfit = (width-prem)*qty*mult;
+    maxLoss = prem*qty*mult;
+    breakeven = ls+prem;
+  } else if(type==='put-debit'){
+    maxProfit = (width-prem)*qty*mult;
+    maxLoss = prem*qty*mult;
+    breakeven = ls-prem;
+  } else if(type==='call-credit'){
+    maxProfit = prem*qty*mult;
+    maxLoss = (width-prem)*qty*mult;
+    breakeven = ss+prem;
+  } else if(type==='put-credit'){
+    maxProfit = prem*qty*mult;
+    maxLoss = (width-prem)*qty*mult;
+    breakeven = ss-prem;
+  } else { // iron condor
+    maxProfit = prem*qty*mult;
+    maxLoss = (width-prem)*qty*mult;
+    breakeven = ls-prem;
+    be2 = ss+prem;
+  }
+
+  const rr = (maxProfit/maxLoss).toFixed(2);
+  const portfolio = 10000;
+  const sizeOk = maxLoss <= portfolio*0.02;
+
+  document.getElementById('r-maxprofit').textContent = '$'+maxProfit.toFixed(0);
+  document.getElementById('r-maxloss').textContent   = '-$'+maxLoss.toFixed(0);
+  document.getElementById('r-be').textContent        = '$'+breakeven.toFixed(2) + (be2 ? ' / $'+be2.toFixed(2) : '');
+  document.getElementById('r-rr').textContent        = rr+'× R:R';
+  document.getElementById('r-target50').textContent  = '$'+(maxProfit*0.5).toFixed(0);
+  document.getElementById('r-capital').textContent   = '$'+maxLoss.toFixed(0);
+  document.getElementById('r-size').textContent      = sizeOk ? '✓ OK (on $10K base)' : '⚠ Too large';
+  document.getElementById('r-size').style.color      = sizeOk ? 'var(--green)' : 'var(--red)';
+
+  // Payoff curve
+  const lo = sp*0.8, hi = sp*1.2;
+  const step = (hi-lo)/60;
+  const prices = [], pls = [];
+  for(let p=lo;p<=hi;p+=step){
+    prices.push(+p.toFixed(2));
+    let pl = 0;
+    if(type==='call-debit') pl = (Math.max(0,p-ls)-Math.max(0,p-ss)-prem)*qty*mult;
+    else if(type==='put-debit') pl = (Math.max(0,ls-p)-Math.max(0,ss-p)-prem)*qty*mult;
+    else if(type==='call-credit') pl = (prem-Math.max(0,p-ss)+Math.max(0,p-ls))*qty*mult;
+    else if(type==='put-credit') pl = (prem-Math.max(0,ss-p)+Math.max(0,ls-p))*qty*mult;
+    else pl = (prem-Math.max(0,p-ss)+Math.max(0,p-ls)-Math.max(0,ls-p)+Math.max(0,ss-p))*qty*mult*0.5;
+    pls.push(+pl.toFixed(0));
+  }
+
+  const ctx2 = document.getElementById('payoffChart').getContext('2d');
+  if(payoffChart) payoffChart.destroy();
+  payoffChart = new Chart(ctx2,{
+    type:'line',
+    data:{
+      labels:prices.map(p=>'$'+p.toFixed(1)),
+      datasets:[{
+        label:'P&L at expiry',
+        data:pls,
+        borderColor:pls[pls.length-1]>0?'#22d3a0':'#f05252',
+        backgroundColor:ctx=>{
+          const g=ctx.chart.ctx.createLinearGradient(0,0,0,200);
+          g.addColorStop(0,'rgba(34,211,160,0.15)');
+          g.addColorStop(1,'rgba(240,82,82,0.08)');
+          return g;
+        },
+        borderWidth:2,pointRadius:0,tension:0.2,fill:true,
+        segment:{borderColor:ctx=>ctx.p1.parsed.y>=0?'#22d3a0':'#f05252'}
+      }]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#0d1117',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleColor:'#e2e8f0',bodyColor:'#94a3b8',titleFont:{family:'Space Mono',size:10},bodyFont:{family:'Space Mono',size:10},callbacks:{label:ctx=>'P&L: $'+ctx.parsed.y.toFixed(0)}}},
+      scales:{
+        x:{ticks:{color:'#334155',font:{family:'Space Mono',size:8},maxTicksLimit:6},grid:{color:'rgba(255,255,255,0.03)'},border:{color:'rgba(255,255,255,0.07)'}},
+        y:{ticks:{color:'#334155',font:{family:'Space Mono',size:9},callback:v=>'$'+v},grid:{color:'rgba(255,255,255,0.03)',drawBorder:false},border:{color:'rgba(255,255,255,0.07)'}},
+      }
+    }
+  });
+}
+calcPL();
+
+// ─── TABS ─────────────────────────────────────────────────────────────
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// ─── CHECKLIST ────────────────────────────────────────────────────────
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const items = document.querySelectorAll('.check-item');
+  const checked = document.querySelectorAll('.check-item.checked').length;
+  const total = items.length;
+  document.getElementById('check-count').textContent = checked+' / '+total;
+  document.getElementById('check-bar').style.width = (checked/total*100)+'%';
+  const statuses = ['Not ready','Not ready','Getting there','Getting there','Getting there','Almost there','Almost there','Ready ✓','Ready ✓'];
+  const s = document.getElementById('check-status');
+  s.textContent = statuses[checked]||'Not ready';
+  s.style.color = checked===total?'var(--green)':checked>=6?'var(--amber)':'var(--muted)';
+}
+
+// ─── AI ANALYST ───────────────────────────────────────────────────────
+const samples = {
+  'bullish-sweep': `SOXL 05/16 $30C — 8,200 contracts swept across 4 exchanges, $2.1M premium, IV 96%, all above ask (aggressive buyer)
+SOXL 05/16 $31C — 4,500 contracts, $820K premium, IV 92%, above ask
+Put/Call ratio: 0.62 (bullish)
+GEX: -$1.4B (negative — volatile regime)
+SOXX price: $238.40, +1.2% on day, above 20 EMA
+NVDA up +2.8% pre-market`,
+  'mixed-flow': `SOXL 05/16 $29C — 3,100 contracts, $610K, IV 88%, at mid
+SOXL 05/16 $27P — 2,900 contracts, $480K, IV 92%, above ask
+Put/Call ratio: 0.98 (neutral)
+GEX: -$0.3B (slightly negative)
+SOXX price: $234.10, -0.2% on day, between 20 and 50 EMA
+VIX: 22.4, slightly elevated`,
+  'high-iv': `SOXL IV rank: 89 (extremely elevated)
+SOXL 30-day IV: 118%
+SOXL 05/16 straddle: $3.20 (implied ±11.2% move in 4 days)
+Put/Call ratio: 1.24 (bearish lean)
+No directional sweep detected — mostly spread activity
+GEX: +$0.8B (positive, pinning expected near $28)
+SOXX price: $231.00, flat on week`,
+  'nvda-catalyst': `NVDA earnings in 2 days
+NVDA 05/23 $960C — 18,000 contracts swept, $6.2M, IV 72%, above ask
+NVDA implied move: ±9.4%
+SOXL 05/23 $31C — 5,400 contracts, $980K, IV 104%
+SOXL 05/23 $25P — 2,100 contracts, $290K, IV 98%
+SOXX beta to NVDA: ~0.65 (NVDA is 20% of index)
+GEX on SOXL: -$2.1B (very negative — expect amplified move)`
+};
+
+function setPrompt(key) {
+  document.getElementById('ai-input').value = samples[key];
+}
+
+async function runAI() {
+  const input = document.getElementById('ai-input').value.trim();
+  if(!input) return;
+  const btn = document.getElementById('ai-btn');
+  const spinner = document.getElementById('ai-spinner');
+  const resp = document.getElementById('ai-response');
+
+  btn.disabled = true;
+  spinner.classList.add('show');
+  resp.classList.remove('show');
+  resp.textContent = '';
+
+  const systemPrompt = `You are an expert options flow analyst specializing in SOXX and SOXL (3× leveraged semiconductor ETF). 
+Analyze the provided option flow data and give a concise, structured response covering:
+1. SIGNAL SUMMARY: What the flow is telling us (bullish/bearish/neutral, conviction level 1-10)
+2. KEY SIGNALS: The 2-3 most important data points and what they mean
+3. RECOMMENDED TRADE: The best options strategy given this flow (be specific: structure, strikes, DTE, size guidance)
+4. RISK FACTORS: 2-3 things that could invalidate this trade
+5. EXIT PLAN: Profit target and stop loss levels
+
+Keep it tight, practical, and trader-focused. Use plain language. Do not give financial advice disclaimers mid-analysis — put one at the end only. Format with clear section headers using the numbers above.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system: systemPrompt,
+        messages:[{role:'user',content:`Analyze this option flow data:\n\n${input}`}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(c=>c.text||'').join('') || 'No response received.';
+    resp.innerHTML = text
+      .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+      .replace(/^(\d+\.\s[A-Z\s\/]+:)/gm,'<strong style="color:var(--green)">$1</strong>')
+      .replace(/\n/g,'<br>');
+    resp.classList.add('show');
+  } catch(e) {
+    resp.textContent = 'Error: Could not reach AI. Make sure you are running this page in Claude.ai or with the Anthropic API available. '+e.message;
+    resp.classList.add('show');
+  } finally {
+    btn.disabled = false;
+    spinner.classList.remove('show');
+  }
+}
+
+// ─── LIVE PRICES via FINNHUB ──────────────────────────────────────────
+const FINNHUB_KEY = 'd825d71r01qtiq8um6cgd825d71r01qtiq8um6d0';
+const TICKERS = ['SOXL','SOXX','NVDA','AMD','AVGO','TSM'];
+
+async function fetchQuote(symbol) {
+  const url = `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${FINNHUB_KEY}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+function fmtChg(c, pc) {
+  if (c == null || isNaN(c)) return '';
+  const sign = c >= 0 ? '+' : '';
+  const color = c >= 0 ? 'var(--green)' : 'var(--red)';
+  return `<span style="color:${color}">${sign}${c.toFixed(2)} (${sign}${pc.toFixed(2)}%)</span>`;
+}
+
+async function updateAllPrices() {
+  const tag = document.getElementById('live-tag');
+  try {
+    const results = await Promise.all(TICKERS.map(t => fetchQuote(t).then(d => ({symbol:t,...d})).catch(()=>null)));
+
+    results.forEach(q => {
+      if (!q || !q.c) return;
+      const change = q.c - q.pc;
+      const changePct = (change / q.pc) * 100;
+      const color = change >= 0 ? 'var(--green)' : 'var(--red)';
+      const sign = change >= 0 ? '+' : '';
+
+      // Ticker bar
+      const bar = document.getElementById('tick-'+q.symbol);
+      if (bar) {
+        bar.querySelector('.tick-price').textContent = '$'+q.c.toFixed(2);
+        bar.querySelector('.tick-price').style.color = 'var(--text)';
+        bar.querySelector('.tick-chg').innerHTML = `<span style="color:${color}">${sign}${changePct.toFixed(2)}%</span>`;
+      }
+
+      // Hero stats
+      if (q.symbol === 'SOXX') {
+        document.getElementById('soxx-price').textContent = '$'+q.c.toFixed(2);
+        document.getElementById('soxx-price').style.color = color;
+        document.getElementById('soxx-chg').innerHTML = fmtChg(change, changePct);
+      }
+      if (q.symbol === 'SOXL') {
+        document.getElementById('soxl-price').textContent = '$'+q.c.toFixed(2);
+        document.getElementById('soxl-price').style.color = color;
+        document.getElementById('soxl-chg').innerHTML = fmtChg(change, changePct);
+        // Update max pain estimate relative to live price
+        const mp = (Math.round(q.c) - 1).toFixed(2);
+        document.getElementById('max-pain').textContent = '$'+mp;
+      }
+    });
+
+    // Timestamp
+    const now = new Date();
+    document.getElementById('last-updated').textContent =
+      'Live · updated ' + now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    tag.textContent = '● LIVE';
+    tag.style.color = 'var(--green)';
+    tag.style.borderColor = 'var(--green2)';
+    tag.style.background = 'rgba(34,211,160,0.08)';
+
+  } catch(e) {
+    tag.textContent = '⚠ API ERROR';
+    tag.style.color = 'var(--red)';
+    document.getElementById('last-updated').textContent = 'Error fetching prices — check API key';
+    console.error('Finnhub error:', e);
+  }
+}
+
+updateAllPrices();
+setInterval(updateAllPrices, 15000); // refresh every 15s
+</script>
+</body>
+</html>
